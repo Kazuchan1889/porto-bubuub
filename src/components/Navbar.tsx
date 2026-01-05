@@ -5,6 +5,7 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [scrollingTo, setScrollingTo] = useState<string | null>(null);
+  const [logoError, setLogoError] = useState(false);
   const { language, toggleLanguage, t } = useLanguage();
 
   useEffect(() => {
@@ -73,9 +74,21 @@ const Navbar = () => {
           <div className="flex-shrink-0">
             <button
               onClick={() => scrollToSection('hero')}
-              className="text-white text-xl font-bold hover:text-purple-300 transition-colors duration-300"
+              className="hover:opacity-80 transition-opacity duration-300"
             >
-              Melinda
+              {!logoError ? (
+                <img
+                  src="/logo.png"
+                  alt="Melinda Eresia"
+                  className="h-12 w-auto object-contain"
+                  onError={() => setLogoError(true)}
+                  onLoad={() => setLogoError(false)}
+                />
+              ) : (
+                <span className="text-white text-xl font-bold hover:text-primary-300 transition-colors">
+                  Melinda
+                </span>
+              )}
             </button>
           </div>
 

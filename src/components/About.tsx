@@ -51,7 +51,7 @@ const About = () => {
               <div className="relative bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-lg border border-purple-500/20">
                   <div className="grid grid-cols-2 gap-6">
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-primary-400 mb-2">7</div>
+                    <div className="text-3xl font-bold text-primary-400 mb-2">3</div>
                     <div className="text-gray-400">{t('aboutExperience')}</div>
                   </div>
                   <div className="text-center">
@@ -59,7 +59,7 @@ const About = () => {
                     <div className="text-gray-400">{t('aboutProjects')}</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-primary-400 mb-2">3</div>
+                    <div className="text-3xl font-bold text-primary-400 mb-2">5</div>
                     <div className="text-gray-400">{t('aboutClients')}</div>
                   </div>
                   <div className="text-center">
@@ -92,10 +92,31 @@ const About = () => {
             </div>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
-              <button className="px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-lg hover:from-primary-700 hover:to-primary-800 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <button
+                onClick={() => {
+                  const link = document.createElement('a');
+                  link.href = '/CV Melinda Eresia.pdf';
+                  link.download = 'CV_Melinda_Eresia.pdf';
+                  document.body.appendChild(link);
+                  link.click();
+                  document.body.removeChild(link);
+                }}
+                className="px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-lg hover:from-primary-700 hover:to-primary-800 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+              >
                 {language === 'id' ? t('downloadCV') : t('downloadResume')}
               </button>
-              <button className="px-6 py-3 border-2 border-primary-500 text-primary-300 font-semibold rounded-lg hover:bg-primary-500 hover:text-white transform hover:scale-105 transition-all duration-300">
+              <button
+                onClick={() => {
+                  const element = document.getElementById('contact');
+                  if (element) {
+                    element.scrollIntoView({
+                      behavior: 'smooth',
+                      block: 'start'
+                    });
+                  }
+                }}
+                className="px-6 py-3 border-2 border-primary-500 text-primary-300 font-semibold rounded-lg hover:bg-primary-500 hover:text-white transform hover:scale-105 transition-all duration-300"
+              >
                 {t('contact')}
               </button>
             </div>

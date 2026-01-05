@@ -13,6 +13,25 @@ const Hero = () => {
       });
     }
   };
+
+  const scrollToWork = () => {
+    const element = document.getElementById('work');
+    if (element) {
+      element.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  };
+
+  const downloadCV = () => {
+    const link = document.createElement('a');
+    link.href = '/CV Melinda Eresia.pdf';
+    link.download = 'CV_Melinda_Eresia.pdf';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
   return (
     <section id="hero" className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-16 pb-8">
       <div className="max-w-7xl mx-auto text-center">
@@ -49,10 +68,16 @@ const Hero = () => {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 animate-slide-up" style={{ animationDelay: '1s' }}>
-              <button className="px-6 sm:px-8 py-2.5 sm:py-3 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-lg hover:from-primary-700 hover:to-primary-800 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl text-sm sm:text-base">
+              <button
+                onClick={scrollToWork}
+                className="px-6 sm:px-8 py-2.5 sm:py-3 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-lg hover:from-primary-700 hover:to-primary-800 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl text-sm sm:text-base"
+              >
                 View My Work
               </button>
-              <button className="px-6 sm:px-8 py-2.5 sm:py-3 border-2 border-primary-500 text-primary-300 font-semibold rounded-lg hover:bg-primary-500 hover:text-white transform hover:scale-105 transition-all duration-300 text-sm sm:text-base">
+              <button
+                onClick={downloadCV}
+                className="px-6 sm:px-8 py-2.5 sm:py-3 border-2 border-primary-500 text-primary-300 font-semibold rounded-lg hover:bg-primary-500 hover:text-white transform hover:scale-105 transition-all duration-300 text-sm sm:text-base"
+              >
                 Download CV
               </button>
             </div>
