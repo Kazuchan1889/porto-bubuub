@@ -6,9 +6,9 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gradient-to-r from-slate-900 via-purple-900 to-slate-900 border-t border-purple-500/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="bg-gradient-to-r from-slate-900 via-primary-900 to-slate-900 border-t border-primary-500/20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
           {/* Brand Section */}
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center mb-4">
@@ -22,7 +22,7 @@ const Footer = () => {
                 href="https://www.linkedin.com/in/melinda-eresia-39a13632a/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-slate-800 hover:bg-purple-600 rounded-lg flex items-center justify-center transition-colors duration-300"
+                className="w-10 h-10 bg-slate-800 hover:bg-primary-600 rounded-lg flex items-center justify-center transition-colors duration-300"
                 aria-label="LinkedIn"
               >
                 <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -31,7 +31,7 @@ const Footer = () => {
               </a>
               <a
                 href="#"
-                className="w-10 h-10 bg-slate-800 hover:bg-purple-600 rounded-lg flex items-center justify-center transition-colors duration-300"
+                className="w-10 h-10 bg-slate-800 hover:bg-primary-600 rounded-lg flex items-center justify-center transition-colors duration-300"
                 aria-label="GitHub"
               >
                 <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -40,7 +40,7 @@ const Footer = () => {
               </a>
               <a
                 href="#"
-                className="w-10 h-10 bg-slate-800 hover:bg-purple-600 rounded-lg flex items-center justify-center transition-colors duration-300"
+                className="w-10 h-10 bg-slate-800 hover:bg-primary-600 rounded-lg flex items-center justify-center transition-colors duration-300"
                 aria-label="Twitter"
               >
                 <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -49,7 +49,7 @@ const Footer = () => {
               </a>
               <a
                 href="#"
-                className="w-10 h-10 bg-slate-800 hover:bg-purple-600 rounded-lg flex items-center justify-center transition-colors duration-300"
+                className="w-10 h-10 bg-slate-800 hover:bg-primary-600 rounded-lg flex items-center justify-center transition-colors duration-300"
                 aria-label="Instagram"
               >
                 <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -64,27 +64,27 @@ const Footer = () => {
             <h3 className="text-lg font-semibold text-white mb-4">{t('quickLinks')}</h3>
             <ul className="space-y-2">
               <li>
-                <a href="#hero" className="text-gray-400 hover:text-purple-400 transition-colors duration-300">
+                <a href="#hero" className="text-gray-400 hover:text-primary-400 transition-colors duration-300">
                   {t('home')}
                 </a>
               </li>
               <li>
-                <a href="#about" className="text-gray-400 hover:text-purple-400 transition-colors duration-300">
+                <a href="#about" className="text-gray-400 hover:text-primary-400 transition-colors duration-300">
                   {t('about')}
                 </a>
               </li>
               <li>
-                <a href="#skills" className="text-gray-400 hover:text-purple-400 transition-colors duration-300">
+                <a href="#skills" className="text-gray-400 hover:text-primary-400 transition-colors duration-300">
                   {t('skills')}
                 </a>
               </li>
               <li>
-                <a href="#work" className="text-gray-400 hover:text-purple-400 transition-colors duration-300">
+                <a href="#work" className="text-gray-400 hover:text-primary-400 transition-colors duration-300">
                   {t('work')}
                 </a>
               </li>
               <li>
-                <a href="#contact" className="text-gray-400 hover:text-purple-400 transition-colors duration-300">
+                <a href="#contact" className="text-gray-400 hover:text-primary-400 transition-colors duration-300">
                   {t('contact')}
                 </a>
               </li>
@@ -111,10 +111,10 @@ const Footer = () => {
               © {currentYear} Melinda Eresia. {t('copyright')}
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
-              <a href="#" className="text-gray-400 hover:text-purple-400 text-sm transition-colors duration-300">
+              <a href="#" className="text-gray-400 hover:text-primary-400 text-sm transition-colors duration-300">
                 {t('privacyPolicy')}
               </a>
-              <a href="#" className="text-gray-400 hover:text-purple-400 text-sm transition-colors duration-300">
+              <a href="#" className="text-gray-400 hover:text-primary-400 text-sm transition-colors duration-300">
                 {t('termsOfService')}
               </a>
             </div>

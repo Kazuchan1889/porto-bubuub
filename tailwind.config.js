@@ -5,6 +5,20 @@ module.exports = {
   ],
   theme: {
     extend: {
+      colors: {
+        primary: {
+          50: '#fef7fb',
+          100: '#fcebf6',
+          200: '#f9d7ed',
+          300: '#f29ad8',  // lightest pink
+          400: '#ee71c3',  // light pink
+          500: '#f658b8',  // medium pink
+          600: '#f039b1',  // darker pink
+          700: '#e305ad',  // darkest pink
+          800: '#c20495',
+          900: '#a1037d',
+        },
+      },
       animation: {
         'fade-in': 'fadeIn 1s ease-in-out',
         'slide-up': 'slideUp 0.8s ease-out',

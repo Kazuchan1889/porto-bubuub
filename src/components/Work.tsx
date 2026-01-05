@@ -121,15 +121,15 @@ const Work = () => {
   const filteredExperiences = filter === 'All' ? experiences : experiences.filter(exp => exp.category === filter);
 
   return (
-    <section id="work" ref={sectionRef} className="py-20 bg-gradient-to-b from-slate-900 to-slate-800">
+    <section id="work" ref={sectionRef} className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-slate-900 to-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12 sm:mb-16">
           <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 transition-all duration-1000 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}>
 {t('workTitle')}
           </h2>
-          <div className={`w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto mb-8 transition-all duration-1000 delay-300 ${
+          <div className={`w-24 h-1 bg-gradient-to-r from-primary-500 to-primary-700 mx-auto mb-8 transition-all duration-1000 delay-300 ${
             isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
           }`}></div>
           <p className={`text-gray-400 text-lg max-w-2xl mx-auto transition-all duration-1000 delay-500 ${
@@ -161,19 +161,19 @@ const Work = () => {
         {/* Experience Timeline */}
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-purple-500 to-pink-500 hidden md:block"></div>
+          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-500 to-primary-700 hidden md:block"></div>
 
           <div className="space-y-12">
             {filteredExperiences.map((experience, index) => (
               <div
                 key={experience.id}
-                className={`relative flex flex-col md:flex-row gap-6 ${
+                className={`relative flex flex-col md:flex-row gap-4 sm:gap-6 ${
                   isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
                 }`}
                 style={{ transitionDelay: `${900 + index * 200}ms` }}
               >
                 {/* Timeline dot */}
-                <div className="absolute left-6 w-4 h-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full border-4 border-slate-900 hidden md:block"></div>
+                <div className="absolute left-6 w-4 h-4 bg-gradient-to-r from-primary-500 to-primary-700 rounded-full border-4 border-slate-900 hidden md:block"></div>
 
                 {/* Image */}
                 <div className="md:ml-20 flex-shrink-0">
@@ -194,7 +194,7 @@ const Work = () => {
 
                 {/* Content */}
                 <div className="md:ml-8 flex-1">
-                  <div className="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-lg border border-purple-500/20 hover:border-purple-500/40 transition-all duration-300">
+                  <div className="bg-gradient-to-br from-slate-800 to-slate-900 p-4 sm:p-6 rounded-lg border border-primary-500/20 hover:border-primary-500/40 transition-all duration-300">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4">
                       <div>
                         <h3 className="text-xl font-semibold text-white mb-1">{experience.title}</h3>
@@ -239,7 +239,7 @@ const Work = () => {
             href="https://www.linkedin.com/in/melinda-eresia-39a13632a/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block px-8 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-lg hover:from-purple-700 hover:to-pink-700 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
+            className="inline-block px-8 py-3 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-lg hover:from-primary-700 hover:to-primary-800 transform hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl"
           >
             {t('viewLinkedIn')}
           </a>

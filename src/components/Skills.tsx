@@ -11,6 +11,7 @@ const Skills = () => {
   const { t } = useLanguage();
   const [isVisible, setIsVisible] = useState(false);
   const [animatedSkills, setAnimatedSkills] = useState<Set<string>>(new Set());
+  const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set());
   const sectionRef = useRef<HTMLDivElement>(null);
 
   const skills: Skill[] = [
@@ -77,8 +78,20 @@ const Skills = () => {
 
   const categories = ['All', 'Software & Tools', 'AI & Digital Tools', 'Marketing & Business', 'Soft Skills'];
 
+  const toggleCategory = (categoryName: string) => {
+    setExpandedCategories(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(categoryName)) {
+        newSet.delete(categoryName);
+      } else {
+        newSet.add(categoryName);
+      }
+      return newSet;
+    });
+  };
+
   return (
-    <section id="skills" ref={sectionRef} className="py-20 bg-gradient-to-b from-slate-800 to-slate-900">
+    <section id="skills" ref={sectionRef} className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-slate-800 to-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className={`text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 transition-all duration-1000 ${
@@ -86,7 +99,7 @@ const Skills = () => {
           }`}>
 {t('skillsTitle')}
           </h2>
-          <div className={`w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto mb-8 transition-all duration-1000 delay-300 ${
+          <div className={`w-24 h-1 bg-gradient-to-r from-primary-500 to-primary-700 mx-auto mb-8 transition-all duration-1000 delay-300 ${
             isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
           }`}></div>
           <p className={`text-gray-400 text-lg max-w-2xl mx-auto transition-all duration-1000 delay-500 ${
@@ -97,40 +110,71 @@ const Skills = () => {
         </div>
 
         {/* Skills by Category */}
-        <div className="space-y-12">
-          {categories.map((category, categoryIndex) => (
+        <div className="space-y-8">
+          {categories.filter(cat => cat !== 'All').map((category, categoryIndex) => (
             <div key={category} className={`transition-all duration-1000 delay-${700 + categoryIndex * 200} ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}>
-              <h3 className="text-2xl font-semibold text-white mb-8 text-center">{category}</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {skills
-                  .filter(skill => skill.category === category)
-                  .map((skill, index) => (
+              {/* Category Header with Toggle */}
+              <div
+                className="flex items-center justify-between cursor-pointer group mb-6"
+                onClick={() => toggleCategory(category)}
+              >
+                <div className="flex items-center space-x-3">
+                  <h3 className="text-xl sm:text-2xl font-semibold text-white group-hover:text-primary-300 transition-colors">
+                    {category}
+                  </h3>
+                  <span className="px-2 py-1 bg-primary-600/20 text-primary-300 text-sm rounded-full">
+                    {skills.filter(skill => skill.category === category).length} skills
+                  </span>
+                </div>
+                <button
+                  className="flex items-center justify-center w-8 h-8 bg-primary-600/20 hover:bg-primary-600/40 rounded-full transition-all duration-300 group"
+                  aria-label={expandedCategories.has(category) ? 'Collapse category' : 'Expand category'}
+                >
+                  <svg
+                    className={`w-4 h-4 text-primary-300 transition-transform duration-300 ${
+                      expandedCategories.has(category) ? 'rotate-180' : ''
+                    }`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              </div>
+
+              {/* Skills Grid - Only show when expanded */}
+              {expandedCategories.has(category) && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 animate-fade-in overflow-hidden">
+                  {skills
+                    .filter(skill => skill.category === category)
+                    .map((skill, index) => (
                     <div
                       key={skill.name}
-                      className="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-lg border border-purple-500/20 hover:border-purple-500/40 transition-all duration-300 hover:transform hover:scale-105 hover:shadow-xl group"
+                      className="bg-gradient-to-br from-slate-800 to-slate-900 p-4 sm:p-6 rounded-lg border border-primary-500/20 hover:border-primary-500/40 transition-all duration-300 hover:transform hover:scale-105 hover:shadow-xl group"
                     >
                       <div className="flex justify-between items-start mb-4">
                         <div className="flex items-center space-x-3">
-                          <div className="w-10 h-10 bg-purple-600/20 rounded-lg flex items-center justify-center group-hover:bg-purple-600/30 transition-colors">
-                            {skill.category === 'Software & Tools' && <span className="text-purple-300">💻</span>}
-                            {skill.category === 'AI & Digital Tools' && <span className="text-purple-300">🤖</span>}
-                            {skill.category === 'Marketing & Business' && <span className="text-purple-300">📈</span>}
-                            {skill.category === 'Soft Skills' && <span className="text-purple-300">🧠</span>}
+                          <div className="w-10 h-10 bg-primary-600/20 rounded-lg flex items-center justify-center group-hover:bg-primary-600/30 transition-colors">
+                            {skill.category === 'Software & Tools' && <span className="text-primary-300">💻</span>}
+                            {skill.category === 'AI & Digital Tools' && <span className="text-primary-300">🤖</span>}
+                            {skill.category === 'Marketing & Business' && <span className="text-primary-300">📈</span>}
+                            {skill.category === 'Soft Skills' && <span className="text-primary-300">🧠</span>}
                           </div>
-                          <h4 className="text-white font-semibold group-hover:text-purple-300 transition-colors">
+                          <h4 className="text-white font-semibold group-hover:text-primary-300 transition-colors">
                             {skill.name}
                           </h4>
                         </div>
-                        <span className="text-purple-400 font-bold bg-purple-600/10 px-2 py-1 rounded text-sm">
+                        <span className="text-primary-400 font-bold bg-primary-600/10 px-2 py-1 rounded text-sm">
                           {skill.level}%
                         </span>
                       </div>
 
-                      <div className="w-full bg-slate-600 rounded-full h-3 mb-3 overflow-hidden border border-slate-500/50">
+                      <div className="w-full bg-slate-600 rounded-full h-3 mb-3 overflow-hidden border border-primary-500/30">
                         <div
-                          className={`bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-400 h-3 rounded-full transition-all duration-1000 ease-out relative shadow-lg ${
+                          className={`bg-gradient-to-r from-primary-300 via-primary-500 to-primary-700 h-3 rounded-full transition-all duration-1000 ease-out relative shadow-lg ${
                             animatedSkills.has(skill.name) ? 'w-full' : 'w-0'
                           }`}
                           style={{
@@ -145,7 +189,8 @@ const Skills = () => {
 
                     </div>
                   ))}
-              </div>
+                </div>
+              )}
             </div>
           ))}
         </div>

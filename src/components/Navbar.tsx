@@ -66,7 +66,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav className="fixed top-0 w-full bg-black/20 backdrop-blur-md z-50 border-b border-white/10">
+    <nav className="fixed top-0 w-full bg-black/20 backdrop-blur-md z-50 border-b border-primary-500/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
@@ -86,9 +86,9 @@ const Navbar = () => {
                 onClick={() => scrollToSection('hero')}
                 className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 transform hover:scale-105 ${
                   scrollingTo === 'hero'
-                    ? 'text-purple-200 bg-purple-600/40 animate-pulse'
+                    ? 'text-primary-200 bg-primary-600/40 animate-pulse'
                     : activeSection === 'hero'
-                    ? 'text-purple-300 bg-purple-600/20'
+                    ? 'text-primary-300 bg-primary-600/20'
                     : 'text-white hover:text-purple-300'
                 }`}
               >
@@ -98,9 +98,9 @@ const Navbar = () => {
                 onClick={() => scrollToSection('about')}
                 className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 transform hover:scale-105 ${
                   scrollingTo === 'about'
-                    ? 'text-purple-200 bg-purple-600/40 animate-pulse'
+                    ? 'text-primary-200 bg-primary-600/40 animate-pulse'
                     : activeSection === 'about'
-                    ? 'text-purple-300 bg-purple-600/20'
+                    ? 'text-primary-300 bg-primary-600/20'
                     : 'text-white hover:text-purple-300'
                 }`}
               >
@@ -110,9 +110,9 @@ const Navbar = () => {
                 onClick={() => scrollToSection('skills')}
                 className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 transform hover:scale-105 ${
                   scrollingTo === 'skills'
-                    ? 'text-purple-200 bg-purple-600/40 animate-pulse'
+                    ? 'text-primary-200 bg-primary-600/40 animate-pulse'
                     : activeSection === 'skills'
-                    ? 'text-purple-300 bg-purple-600/20'
+                    ? 'text-primary-300 bg-primary-600/20'
                     : 'text-white hover:text-purple-300'
                 }`}
               >
@@ -122,9 +122,9 @@ const Navbar = () => {
                 onClick={() => scrollToSection('work')}
                 className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 transform hover:scale-105 ${
                   scrollingTo === 'work'
-                    ? 'text-purple-200 bg-purple-600/40 animate-pulse'
+                    ? 'text-primary-200 bg-primary-600/40 animate-pulse'
                     : activeSection === 'work'
-                    ? 'text-purple-300 bg-purple-600/20'
+                    ? 'text-primary-300 bg-primary-600/20'
                     : 'text-white hover:text-purple-300'
                 }`}
               >
@@ -134,9 +134,9 @@ const Navbar = () => {
                 onClick={() => scrollToSection('contact')}
                 className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 transform hover:scale-105 ${
                   scrollingTo === 'contact'
-                    ? 'text-purple-200 bg-purple-600/40 animate-pulse'
+                    ? 'text-primary-200 bg-primary-600/40 animate-pulse'
                     : activeSection === 'contact'
-                    ? 'text-purple-300 bg-purple-600/20'
+                    ? 'text-primary-300 bg-primary-600/20'
                     : 'text-white hover:text-purple-300'
                 }`}
               >
@@ -146,7 +146,7 @@ const Navbar = () => {
               {/* Language Switcher */}
               <button
                 onClick={toggleLanguage}
-                className="px-3 py-2 rounded-md text-sm font-medium text-white hover:text-purple-300 transition-all duration-300 transform hover:scale-105 border border-white/20 hover:border-purple-500/50"
+                className="px-3 py-2 rounded-md text-sm font-medium text-white hover:text-primary-300 transition-all duration-300 transform hover:scale-105 border border-white/20 hover:border-primary-500/50"
               >
                 {language === 'en' ? 'ID' : 'EN'}
               </button>
@@ -188,14 +188,14 @@ const Navbar = () => {
         {/* Mobile Navigation */}
         {isMenuOpen && (
           <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-black/30 backdrop-blur-md rounded-lg mt-2">
+            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-black/30 backdrop-blur-md rounded-lg mt-2 border border-primary-500/20">
               <button
                 onClick={() => scrollToSection('hero')}
                 className={`block px-3 py-2 rounded-md text-base font-medium w-full text-left transition-all duration-300 transform hover:scale-105 ${
                   scrollingTo === 'hero'
-                    ? 'text-purple-200 bg-purple-600/40 animate-pulse'
+                    ? 'text-primary-200 bg-primary-600/40 animate-pulse'
                     : activeSection === 'hero'
-                    ? 'text-purple-300 bg-purple-600/20'
+                    ? 'text-primary-300 bg-primary-600/20'
                     : 'text-white hover:text-purple-300'
                 }`}
               >
@@ -205,9 +205,9 @@ const Navbar = () => {
                 onClick={() => scrollToSection('about')}
                 className={`block px-3 py-2 rounded-md text-base font-medium w-full text-left transition-all duration-300 transform hover:scale-105 ${
                   scrollingTo === 'about'
-                    ? 'text-purple-200 bg-purple-600/40 animate-pulse'
+                    ? 'text-primary-200 bg-primary-600/40 animate-pulse'
                     : activeSection === 'about'
-                    ? 'text-purple-300 bg-purple-600/20'
+                    ? 'text-primary-300 bg-primary-600/20'
                     : 'text-white hover:text-purple-300'
                 }`}
               >
@@ -217,9 +217,9 @@ const Navbar = () => {
                 onClick={() => scrollToSection('skills')}
                 className={`block px-3 py-2 rounded-md text-base font-medium w-full text-left transition-all duration-300 transform hover:scale-105 ${
                   scrollingTo === 'skills'
-                    ? 'text-purple-200 bg-purple-600/40 animate-pulse'
+                    ? 'text-primary-200 bg-primary-600/40 animate-pulse'
                     : activeSection === 'skills'
-                    ? 'text-purple-300 bg-purple-600/20'
+                    ? 'text-primary-300 bg-primary-600/20'
                     : 'text-white hover:text-purple-300'
                 }`}
               >
@@ -229,9 +229,9 @@ const Navbar = () => {
                 onClick={() => scrollToSection('work')}
                 className={`block px-3 py-2 rounded-md text-base font-medium w-full text-left transition-all duration-300 transform hover:scale-105 ${
                   scrollingTo === 'work'
-                    ? 'text-purple-200 bg-purple-600/40 animate-pulse'
+                    ? 'text-primary-200 bg-primary-600/40 animate-pulse'
                     : activeSection === 'work'
-                    ? 'text-purple-300 bg-purple-600/20'
+                    ? 'text-primary-300 bg-primary-600/20'
                     : 'text-white hover:text-purple-300'
                 }`}
               >
@@ -243,7 +243,7 @@ const Navbar = () => {
                   scrollingTo === 'contact'
                     ? 'text-purple-200 bg-purple-200/40 animate-pulse'
                     : activeSection === 'contact'
-                    ? 'text-purple-300 bg-purple-600/20'
+                    ? 'text-primary-300 bg-primary-600/20'
                     : 'text-white hover:text-purple-300'
                 }`}
               >
@@ -253,7 +253,7 @@ const Navbar = () => {
               {/* Language Switcher Mobile */}
               <button
                 onClick={toggleLanguage}
-                className="block px-3 py-2 rounded-md text-base font-medium w-full text-left text-white hover:text-purple-300 transition-all duration-300 transform hover:scale-105 border-t border-white/10 pt-4 mt-2"
+                className="block px-3 py-2 rounded-md text-base font-medium w-full text-left text-white hover:text-primary-300 transition-all duration-300 transform hover:scale-105 border-t border-primary-500/20 pt-4 mt-2"
               >
                 🌐 {language === 'en' ? 'Bahasa Indonesia' : 'English'}
               </button>
